@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:title" content="MiXVERSE">
-<meta property="og:description" content="A kawaii rhythm game for Windows PC by mayleeverse. The pre-alpha is out now.">
+<meta property="og:description" content="A kawaii rhythm game for Windows PC by mayleeverse. The download is coming soon.">
 <meta property="og:image" content="https://www.mixverserhythm.com/assets/trailer_poster.jpg">
 <meta property="og:url" content="https://www.mixverserhythm.com/">
 <link rel="icon" href="assets/mark.webp">
 <title>MiXVERSE</title>
-<meta name="description" content="MiXVERSE is a kawaii rhythm game for Windows PC by mayleeverse. The pre-alpha is out now.">
+<meta name="description" content="MiXVERSE is a kawaii rhythm game for Windows PC by mayleeverse. The download is coming soon.">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#ff8cc6">
 <style>
@@ -641,12 +641,14 @@ button { font: inherit; color: inherit; }
 @font-face { font-family: "Titan One"; src: url(assets/fonts/TitanOne-Regular.woff) format("woff"); font-display: block; }
 @font-face { font-family: "Nunito"; src: url(assets/fonts/Nunito.woff) format("woff"); font-weight: 200 1000; font-display: block; }
 @font-face { font-family: "Pixelify Sans"; src: url(assets/fonts/PixelifySans.woff) format("woff"); font-weight: 400 700; font-display: block; }
+@font-face { font-family: "Lilita One"; src: url(assets/fonts/LilitaOne-Regular.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "MV JP"; src: url(assets/fonts/MVJP-Black.woff2) format("woff2"); font-weight: 400 1000; font-display: swap; }
 @font-face { font-family: "VT323"; src: url(assets/fonts/VT323-Regular.woff) format("woff"); font-display: block; }
 :root {
-  --f-ui: "Titan One", "Lilita One", "Arial Rounded MT Bold", sans-serif;
-  --f-body: "Nunito", ui-rounded, "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  --f-ui: "Lilita One", "Titan One", "MV JP", "Arial Rounded MT Bold", sans-serif;   /* the game's panel font (its --f-chunky) */
+  --f-body: "Nunito", "MV JP", ui-rounded, "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
   --f-pix: "Pixelify Sans", "Courier New", monospace;
-  --f-big: "Titan One", "Arial Rounded MT Bold", sans-serif;
+  --f-big: "Titan One", "Lilita One", "MV JP", "Arial Rounded MT Bold", sans-serif;   /* the game's big lettering (its --f-display) */
   --f-vhs: "VT323", "Courier New", monospace;
   --B: .5714s;             /* one beat of the menu theme (105 BPM): every tween on the page is timed in beats */
   color-scheme: only light;
@@ -680,8 +682,8 @@ body { font-weight: 800; font-synthesis: none; }
 .carrow .cd { grid-column: 1 / -1; font-size: .9rem; color: var(--ink-soft); line-height: 1.35; }
 @media (max-width: 640px) and (orientation: portrait) { .tv .screen.vert { aspect-ratio: 9 / 16; max-height: 80vh; margin: 0 auto; } }
 /* the game's lettering: white letters with a fat coloured rim and a hard shadow under them */
-.stk { color: #fff; -webkit-text-stroke: var(--sw, .16em) var(--sc, #ff5fa2); paint-order: stroke fill; text-shadow: 0 var(--sd, .12em) 0 var(--sc, #ff5fa2); font-family: var(--f-ui); font-weight: 400; letter-spacing: .02em; }
-.btn { font-family: var(--f-ui); font-weight: 400; letter-spacing: .05em; -webkit-text-stroke: 5px #c21f6e; paint-order: stroke fill; text-shadow: 0 3px 0 #c21f6e; }
+.stk { color: #fff; -webkit-text-stroke: var(--sw, .16em) var(--sc, #ff5fa2); paint-order: stroke fill; text-shadow: 0 var(--sd, .12em) 0 var(--sc, #ff5fa2); font-family: var(--f-big); font-weight: 400; letter-spacing: .02em; }
+.btn { font-family: var(--f-big); font-weight: 400; letter-spacing: .05em; -webkit-text-stroke: 5px #c21f6e; paint-order: stroke fill; text-shadow: 0 3px 0 #c21f6e; }
 .btn.blue { -webkit-text-stroke-color: #0d6fa8; text-shadow: 0 3px 0 #0d6fa8; }
 .btn svg { filter: drop-shadow(0 0 0 #c21f6e) drop-shadow(1.5px 1.5px 0 #c21f6e) drop-shadow(-1.5px -1.5px 0 #c21f6e) drop-shadow(0 3px 0 #c21f6e); }
 .btn.blue svg { filter: drop-shadow(1.5px 1.5px 0 #0d6fa8) drop-shadow(-1.5px -1.5px 0 #0d6fa8) drop-shadow(0 3px 0 #0d6fa8); }
@@ -704,7 +706,7 @@ body { font-weight: 800; font-synthesis: none; }
 .meta li:nth-child(2) { background: #2f9fe0; box-shadow: 0 4px 0 #1b6fa6; }
 .meta li:nth-child(3) { background: #a98bf0; box-shadow: 0 4px 0 #7a5bc4; }
 .meta li:nth-child(4) { background: #ffe46b; color: #3a2a7a; box-shadow: 0 4px 0 #e0b92c; }
-.torn .tk { font-family: var(--f-ui); -webkit-text-stroke: 5px #d92a7c; paint-order: stroke fill; text-shadow: 0 4px 0 #d92a7c; letter-spacing: .05em; }
+.torn .tk { font-family: var(--f-big); -webkit-text-stroke: 5px #d92a7c; paint-order: stroke fill; text-shadow: 0 4px 0 #d92a7c; letter-spacing: .05em; }
 .cs-names span { font-family: var(--f-ui); }
 .toast { font-family: var(--f-ui); font-weight: 400; letter-spacing: .03em; }
 
@@ -713,7 +715,7 @@ body { font-weight: 800; font-synthesis: none; }
 .rib svg.ribsvg { display: block; height: calc(var(--h) * 1.5); width: auto; max-width: 100%; overflow: visible; filter: drop-shadow(0 6px 0 rgba(58, 42, 122, .18)); }
 .rib .rb-band { animation: ribwave calc(var(--B) * 4) ease-in-out infinite; transform-origin: 50% 50%; transform-box: fill-box; }
 @keyframes ribwave { 0%, 100% { transform: rotate(-.8deg); } 50% { transform: rotate(.8deg) translateY(-2px); } }
-.rib text { font-family: var(--f-ui); paint-order: stroke fill; stroke-linejoin: round; }
+.rib text { font-family: var(--f-big); paint-order: stroke fill; stroke-linejoin: round; }
 @media (max-width: 560px) { .rib { --h: 40px; } }
 
 /* ---------- vector sets: crisp at any size, every piece keyed by hand ---------- */
@@ -887,7 +889,7 @@ html.booting, html.booting body { overflow: hidden; }
           <span class="ttlw stamp" style="--img:url(assets/ui/t_prealpha.webp)"><img class="ttl" id="heroStamp" src="assets/ui/t_prealpha.webp" alt="Pre-alpha out now!" width="1500" height="641"></span>
           <p class="lead">A kawaii rhythm game for Windows PC. Pick your favorite, play their songs, dress up Syaski and hang out with friends in WORLD.</p>
           <div class="ctas" id="heroCtas">
-            <a class="btn big" href="#download"><svg aria-hidden="true"><use href="#i-down"/></svg>DOWNLOAD<span class="xl">&nbsp;FOR WINDOWS</span></a>
+            <a class="btn big" href="#download"><svg aria-hidden="true"><use href="#i-down"/></svg>COMING SOON</a>
             <a class="btn blue" href="#trailer" style="--sd:1.2s"><svg aria-hidden="true"><use href="#i-play"/></svg>WATCH<span class="xl">&nbsp;THE</span>&nbsp;TRAILER</a>
           </div>
           <ul class="meta"><li>WINDOWS 10 &amp; 11</li><li>64-BIT</li><li>ABOUT 720 MB</li><li>PRE-ALPHA</li></ul>
@@ -896,7 +898,7 @@ html.booting, html.booting body { overflow: hidden; }
     </div>
   </section>
 
-  <div class="torn" aria-hidden="true" style="--r:-2deg"><div class="tp"></div><div class="tt"><div class="tk" data-words="PLAY MUSIC BE YOURSELF|PRE-ALPHA OUT NOW|MUSIC CONNECT MiXVERSE|LET'S PLAY!"></div></div></div>
+  <div class="torn" aria-hidden="true" style="--r:-2deg"><div class="tp"></div><div class="tt"><div class="tk" data-words="PLAY MUSIC BE YOURSELF|PRE-ALPHA COMING SOON|MUSIC CONNECT MiXVERSE|LET'S PLAY!"></div></div></div>
 
   <!-- trailer -->
   <section class="stage trailer" id="trailer" data-sec="trailer" data-cam="16,10,3,5,4,120">
@@ -1325,7 +1327,7 @@ html.booting, html.booting body { overflow: hidden; }
     </div></div>
   </section>
 
-  <div class="torn rev" aria-hidden="true" style="--r:2deg"><div class="tp"></div><div class="tt"><div class="tk" data-words="DOWNLOAD NOW|A BRIGHTER BEAT TOGETHER|MIXVERSERHYTHM.COM"></div></div></div>
+  <div class="torn rev" aria-hidden="true" style="--r:2deg"><div class="tp"></div><div class="tt"><div class="tk" data-words="DOWNLOAD COMING SOON|A BRIGHTER BEAT TOGETHER|MIXVERSERHYTHM.COM"></div></div></div>
 
   <!-- download -->
   <section class="stage dl" id="download" data-sec="dl" data-cam="20,10,3,6,5,120">
@@ -1354,7 +1356,7 @@ html.booting, html.booting body { overflow: hidden; }
             <div class="dl-tags"><span class="chip">PRE-ALPHA</span><span class="chip b">WINDOWS 10 &amp; 11</span><span class="chip y">.ZIP · ABOUT 720 MB</span></div>
             <p class="dl-say">This is an early build. Songs, characters and screens will keep changing, and some things will break. Each update lists what's new in UPDATE NOTES.txt, right next to the game.</p>
             <!-- DOWNLOAD LINK: paste it into DOWNLOAD_URL at the top of the script at the bottom of this file -->
-            <a class="btn big" id="dlBtn" href="#download" data-download><svg aria-hidden="true"><use href="#i-down"/></svg>DOWNLOAD<span class="xl">&nbsp;FOR WINDOWS</span></a>
+            <a class="btn big" id="dlBtn" href="#download" data-download><svg aria-hidden="true"><use href="#i-down"/></svg>COMING SOON</a>
             <p class="dl-note"><img src="assets/ui/s_headphones.webp" alt="">MiXVERSE runs on your PC. It isn't playable in a web browser.</p>
           </div>
           <div class="dl-side">
@@ -1401,7 +1403,7 @@ html.booting, html.booting body { overflow: hidden; }
 
 <script>
 // Paste the MiXVERSE download link here when it's ready (for example a link to the .zip). Leave it empty to show "coming soon".
-const DOWNLOAD_URL = 'https://github.com/mayleeverse/mixverse-site/releases/download/prealpha/MiXVERSE-windows.zip';
+const DOWNLOAD_URL = '';
 
 document.documentElement.classList.add('js');
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1911,7 +1913,7 @@ const toastEl = $('#toast'); let toastT;
 function toast(msg) { toastEl.textContent = msg; toastEl.hidden = false; toastEl.classList.remove('show'); void toastEl.offsetWidth; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.hidden = true, 2900); }
 for (const a of $$('[data-download]')) {
   if (DOWNLOAD_URL) { a.href = DOWNLOAD_URL; a.target = '_blank'; a.rel = 'noopener'; }
-  else a.addEventListener('click', e => { e.preventDefault(); toast('The download link goes live soon. Check back here!'); });
+  else a.addEventListener('click', e => { e.preventDefault(); toast('The download is coming soon. Check back here!'); });
 }
 
 /* ---------- torn strips: words on the paper ---------- */
