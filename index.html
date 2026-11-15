@@ -687,13 +687,14 @@ body { font-weight: 800; font-synthesis: none; }
 .btn.blue { -webkit-text-stroke-color: #0d6fa8; text-shadow: 0 3px 0 #0d6fa8; }
 .btn svg { filter: drop-shadow(0 0 0 #c21f6e) drop-shadow(1.5px 1.5px 0 #c21f6e) drop-shadow(-1.5px -1.5px 0 #c21f6e) drop-shadow(0 3px 0 #c21f6e); }
 .btn.blue svg { filter: drop-shadow(1.5px 1.5px 0 #0d6fa8) drop-shadow(-1.5px -1.5px 0 #0d6fa8) drop-shadow(0 3px 0 #0d6fa8); }
-/* flat buttons: one solid colour, no gloss, no shine, no rim or drop under the letters */
-.btn.flat { border: 0; border-image: none; border-radius: 999px; padding: 0 calc(var(--h) * .45); background: #ff4f9e; -webkit-text-stroke: 0; text-shadow: none; filter: none; }
-.btn.flat.blue { background: #2fa6ee; }
+/* flat bevel buttons: one solid colour with a hard darker edge under it, no gloss and no shine sweep */
+.btn.flat { border: 0; border-image: none; border-radius: 999px; padding: 0 calc(var(--h) * .45) 3px; background: #ff4f9e; box-shadow: 0 6px 0 #c21f6e; margin-bottom: 6px; }
+.btn.flat.blue { background: #2fa6ee; box-shadow: 0 6px 0 #0d6fa8; filter: none; }
 .btn.flat::after { display: none; }
-.btn.flat svg { filter: none; }
 .btn.flat:hover { filter: none; background: #ff3a92; }
-.btn.flat.blue:hover { background: #1c98e4; }
+.btn.flat.blue:hover { filter: none; background: #1c98e4; }
+.btn.flat:active { transform: translateY(4px); box-shadow: 0 2px 0 #c21f6e; }
+.btn.flat.blue:active { box-shadow: 0 2px 0 #0d6fa8; }
 .nav-links a, .music, .chip, .kc, .ctrlbar, .foot nav a { font-family: var(--f-ui); font-weight: 400; }
 .nav-links a { font-size: .92rem; letter-spacing: .05em; }
 
