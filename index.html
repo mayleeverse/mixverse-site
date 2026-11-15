@@ -687,6 +687,13 @@ body { font-weight: 800; font-synthesis: none; }
 .btn.blue { -webkit-text-stroke-color: #0d6fa8; text-shadow: 0 3px 0 #0d6fa8; }
 .btn svg { filter: drop-shadow(0 0 0 #c21f6e) drop-shadow(1.5px 1.5px 0 #c21f6e) drop-shadow(-1.5px -1.5px 0 #c21f6e) drop-shadow(0 3px 0 #c21f6e); }
 .btn.blue svg { filter: drop-shadow(1.5px 1.5px 0 #0d6fa8) drop-shadow(-1.5px -1.5px 0 #0d6fa8) drop-shadow(0 3px 0 #0d6fa8); }
+/* flat buttons: one solid colour, no gloss, no shine, no rim or drop under the letters */
+.btn.flat { border: 0; border-image: none; border-radius: 999px; padding: 0 calc(var(--h) * .45); background: #ff4f9e; -webkit-text-stroke: 0; text-shadow: none; filter: none; }
+.btn.flat.blue { background: #2fa6ee; }
+.btn.flat::after { display: none; }
+.btn.flat svg { filter: none; }
+.btn.flat:hover { filter: none; background: #ff3a92; }
+.btn.flat.blue:hover { background: #1c98e4; }
 .nav-links a, .music, .chip, .kc, .ctrlbar, .foot nav a { font-family: var(--f-ui); font-weight: 400; }
 .nav-links a { font-size: .92rem; letter-spacing: .05em; }
 
@@ -889,8 +896,8 @@ html.booting, html.booting body { overflow: hidden; }
           <span class="ttlw stamp" style="--img:url(assets/ui/t_prealpha.webp)"><img class="ttl" id="heroStamp" src="assets/ui/t_prealpha.webp" alt="Pre-alpha out now!" width="1500" height="641"></span>
           <p class="lead">A kawaii rhythm game for Windows PC. Pick your favorite, play their songs, dress up Syaski and hang out with friends in WORLD.</p>
           <div class="ctas" id="heroCtas">
-            <a class="btn big" href="#download"><svg aria-hidden="true"><use href="#i-down"/></svg>COMING SOON</a>
-            <a class="btn blue" href="#trailer" style="--sd:1.2s"><svg aria-hidden="true"><use href="#i-play"/></svg>WATCH<span class="xl">&nbsp;THE</span>&nbsp;TRAILER</a>
+            <a class="btn big flat" href="#download"><svg aria-hidden="true"><use href="#i-down"/></svg>COMING SOON</a>
+            <a class="btn blue flat" href="#trailer"><svg aria-hidden="true"><use href="#i-play"/></svg><span>WATCH<span class="xl">&nbsp;THE</span>&nbsp;TRAILER</span></a>
           </div>
           <ul class="meta"><li>WINDOWS 10 &amp; 11</li><li>64-BIT</li><li>ABOUT 720 MB</li><li>PRE-ALPHA</li></ul>
         </div>
@@ -1356,7 +1363,7 @@ html.booting, html.booting body { overflow: hidden; }
             <div class="dl-tags"><span class="chip">PRE-ALPHA</span><span class="chip b">WINDOWS 10 &amp; 11</span><span class="chip y">.ZIP · ABOUT 720 MB</span></div>
             <p class="dl-say">This is an early build. Songs, characters and screens will keep changing, and some things will break. Each update lists what's new in UPDATE NOTES.txt, right next to the game.</p>
             <!-- DOWNLOAD LINK: paste it into DOWNLOAD_URL at the top of the script at the bottom of this file -->
-            <a class="btn big" id="dlBtn" href="#download" data-download><svg aria-hidden="true"><use href="#i-down"/></svg>COMING SOON</a>
+            <a class="btn big flat" id="dlBtn" href="#download" data-download><svg aria-hidden="true"><use href="#i-down"/></svg>COMING SOON</a>
             <p class="dl-note"><img src="assets/ui/s_headphones.webp" alt="">MiXVERSE runs on your PC. It isn't playable in a web browser.</p>
           </div>
           <div class="dl-side">
