@@ -9,90 +9,171 @@
 <meta name="theme-color" content="#ff4fa0">
 <link rel="icon" href="assets/mark.webp">
 <style>
-/* the game's own fonts and its account window (game/mix.html #acct), so this page looks like the game */
+/* same fonts, colours, windows, strips and buttons as the main page (index.html) */
 @font-face { font-family: "Titan One"; src: url(assets/fonts/TitanOne-Regular.woff) format("woff"); font-display: block; }
 @font-face { font-family: "Lilita One"; src: url(assets/fonts/LilitaOne-Regular.woff2) format("woff2"); font-display: block; }
 @font-face { font-family: "Nunito"; src: url(assets/fonts/Nunito.woff) format("woff"); font-weight: 200 1000; font-display: block; }
 @font-face { font-family: "Pixelify Sans"; src: url(assets/fonts/PixelifySans.woff) format("woff"); font-weight: 400 700; font-display: block; }
 @font-face { font-family: "MV JP"; src: url(assets/fonts/MVJP-Black.woff2) format("woff2"); font-display: swap; }
 :root {
-  --pink: #ff4fa0; --pink-2: #ff8cc6; --pink-3: #ffd0e7; --pink-4: #fff0f7; --lilac: #a98bf0; --ink: #3a2a7a; --blue: #7cc9f5; --blue-2: #b9e3fb; --white: #fff;
-  --f-body: "Nunito", "MV JP", ui-rounded, "Segoe UI", system-ui, sans-serif;
-  --f-chunky: "Lilita One", "Titan One", "Arial Rounded MT Bold", system-ui, sans-serif;
-  --f-display: "Titan One", "Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;
-  --f-pixel: "Pixelify Sans", "Courier New", monospace;
+  --pink: #ff4fa0; --pink-2: #ff8cc6; --pink-3: #ffd0e7; --pink-4: #fff0f7; --pink-deep: #d92a7c; --blue: #7cc9f5; --blue-deep: #2f9fe0;
+  --ink: #3a2a7a; --ink-soft: #6b5aa6; --lilac: #a98bf0; --paper: #ffeaf4; --white: #fff;
+  --f-ui: "Lilita One", "Titan One", "MV JP", "Arial Rounded MT Bold", sans-serif;
+  --f-big: "Titan One", "Lilita One", "MV JP", "Arial Rounded MT Bold", sans-serif;
+  --f-body: "Nunito", "MV JP", ui-rounded, "Yu Gothic", sans-serif;
+  --f-pix: "Pixelify Sans", "Courier New", monospace;
   color-scheme: only light;
 }
 * { box-sizing: border-box; }
-html { background: #ffeaf4; }
-body { margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--f-body); font-weight: 700; -webkit-font-smoothing: antialiased;
-  background: radial-gradient(var(--pink-3) 2.2px, transparent 2.6px) 0 0 / 26px 26px, linear-gradient(#ffeaf4, #ffd9ec);
-  padding: max(18px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(40px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
-.top { display: flex; justify-content: center; margin-bottom: 44px; }
-.top img { width: 150px; height: auto; display: block; }
-main { display: grid; justify-items: center; gap: 28px; }
-.ac-card { position: relative; width: min(520px, 100%); padding: 42px 40px 24px; background: #fff; border: 8px solid var(--pink); border-radius: 30px;
-  box-shadow: 0 0 0 8px var(--pink-3), 0 16px 0 var(--pink-2), 0 30px 60px rgba(255, 79, 160, .3); text-align: center; }
-.ac-ribbon { position: absolute; left: 50%; top: -24px; transform: translateX(-50%) rotate(-2deg); background: var(--blue); color: #fff; font: 400 20px/1 var(--f-chunky);
-  letter-spacing: .08em; padding: 10px 22px; border-radius: 14px; border: 4px solid #fff; box-shadow: 0 5px 0 var(--blue-2); white-space: nowrap; }
-.disc { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 7px 14px; border-radius: 99px; background: #5865f2; color: #fff; font: 400 15px/1 var(--f-chunky); letter-spacing: .04em; }
-.disc svg { width: 18px; height: 18px; fill: #fff; }
-h2 { margin: 0 0 10px; font: 400 36px/1 var(--f-display); color: var(--pink); letter-spacing: .01em; text-shadow: 0 4px 0 var(--pink-3); }
-.ac-f { display: block; margin: 10px auto 0; width: 100%; max-width: 400px; text-align: left; }
-.ac-f span { display: block; margin: 0 0 5px 6px; font: 900 12px/1 var(--f-body); letter-spacing: .12em; color: var(--lilac); }
-.ac-f input { width: 100%; height: 48px; padding: 0 16px; border-radius: 16px; border: 4px solid var(--pink-2); background: var(--pink-4); outline: 0; font: 400 22px/1 var(--f-chunky); color: var(--ink); }
+html { background: var(--paper); }
+body { margin: 0; color: var(--ink); font-family: var(--f-body); font-weight: 800; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+html, body { overflow-x: clip; }
+.wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* nav (from the main page) */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(255, 255, 255, .86); backdrop-filter: blur(10px) saturate(1.3); -webkit-backdrop-filter: blur(10px) saturate(1.3); border-bottom: 3px solid var(--pink-2); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: #fff; z-index: 60; }
+.nav .wrap { display: flex; align-items: center; gap: 16px; min-height: 64px; }
+.nav-logo img { height: 42px; width: auto; animation: wig 3.4s ease-in-out infinite; }
+.nav-links { display: flex; gap: 2px; margin: 0 0 0 auto; padding: 0; list-style: none; }
+.nav-links a { display: block; padding: 8px 13px; border-radius: 999px; text-decoration: none; color: var(--ink); font-family: var(--f-ui); font-size: .92rem; letter-spacing: .05em; transition: background .2s, color .2s, transform .2s cubic-bezier(.3, 1.7, .5, 1); }
+.nav-links a:hover, .nav-links a.here { background: var(--pink); color: var(--white); transform: rotate(-3deg); }
+@media (max-width: 760px) { .nav-links li:not(.keep) { display: none; } }
+@keyframes wig { 0%, 100% { rotate: 0deg; } 50% { rotate: -6deg; } }
+
+/* the stage: the game's sunburst background with floating stickers */
+.stage { position: relative; overflow: hidden; padding-block: 70px 90px; background: url(assets/ui/bg_burst.webp) center / cover no-repeat, var(--paper); }
+.fl { position: absolute; left: var(--x); top: var(--y); width: var(--w, 64px); animation: drift var(--d, 7s) ease-in-out var(--dl, 0s) infinite alternate; filter: drop-shadow(0 8px 6px rgba(58, 42, 122, .18)); pointer-events: none; z-index: 1; }
+@keyframes drift { from { transform: translate(0, 0) rotate(-6deg); } to { transform: translate(10px, -16px) rotate(8deg); } }
+.stage .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 30px 50px; align-items: center; }
+.side { display: grid; gap: 22px; justify-items: start; }
+.side .girl { width: min(420px, 100%); filter: drop-shadow(0 18px 24px rgba(58, 42, 122, .25)); animation: bob 5.2s ease-in-out infinite; }
+.lead { display: block; width: fit-content; max-width: min(42ch, 100%); padding: .7em 1.05em .75em; border-radius: 20px; background: #fff; border: 3px solid #ff8cc6; box-shadow: 0 5px 0 #ff8cc6, 0 14px 26px -12px rgba(58, 42, 122, .35); font-family: var(--f-body); font-weight: 900; font-size: 1.15rem; line-height: 1.38; color: #4b2a86; rotate: -.6deg; margin: 0; }
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@media (max-width: 900px) { .stage .wrap { grid-template-columns: 1fr; } .side { justify-items: center; text-align: center; } .side .girl { width: 220px; } }
+
+/* sticker lettering (main page .stk) */
+.stk { color: #fff; -webkit-text-stroke: var(--sw, .16em) var(--sc, #ff5fa2); paint-order: stroke fill; text-shadow: 0 var(--sd, .12em) 0 var(--sc, #ff5fa2); font-family: var(--f-big); font-weight: 400; letter-spacing: .02em; }
+.side .stk { margin: 0; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: .95; rotate: -3deg; --sw: .14em; --sd: .1em; }
+
+/* windows (main page .win) */
+.win { position: relative; border-style: solid; border-width: 50px 28px 28px; border-image: url(assets/ui/win_pink.webp) 100 56 56 fill; padding: 6px 12px 12px; }
+.win::after { content: ""; position: absolute; top: -42px; right: -4px; width: 91px; height: 33px; background: url(assets/ui/win_pink_btns.webp) center / contain no-repeat; pointer-events: none; }
+.win > .wt { position: absolute; top: -40px; left: -6px; font-family: var(--f-pix); font-weight: 700; font-size: 1.1rem; letter-spacing: .08em; color: var(--white); text-shadow: 0 2px 0 rgba(160, 0, 80, .45); white-space: nowrap; max-width: calc(100% - 90px); overflow: hidden; text-overflow: ellipsis; }
+#card { text-align: center; padding: 14px 18px 18px; }
+.tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 6px; padding: .3em .9em; border-radius: 999px; background: var(--blue); color: #fff; font: 400 .92rem/1.2 var(--f-ui); letter-spacing: .05em; }
+.tag svg { width: 16px; height: 16px; fill: #fff; }
+#card h2 { margin: 6px 0 10px; font-size: clamp(2rem, 4.4vw, 2.8rem); line-height: 1; --sw: .15em; --sd: .1em; }
+
+/* fields, ticks (the game's account fields) */
+.ac-f { display: block; margin: 10px auto 0; width: 100%; max-width: 420px; text-align: left; }
+.ac-f span { display: block; margin: 0 0 5px 6px; font: 400 13px/1 var(--f-pix); font-weight: 700; letter-spacing: .1em; color: var(--lilac); }
+.ac-f input { width: 100%; height: 48px; padding: 0 16px; border-radius: 16px; border: 4px solid var(--pink-2); background: var(--pink-4); outline: 0; font: 400 22px/1 var(--f-ui); color: var(--ink); }
 .ac-f input:focus { border-color: var(--pink); box-shadow: 0 0 0 4px rgba(255, 228, 107, .9); }
-.ac-f input::placeholder { color: var(--pink-2); font: 700 15px/1 var(--f-body); }
-.ticks { margin: 14px auto 0; max-width: 400px; display: grid; gap: 8px; text-align: left; }
-.tick { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font: 800 14px/1.35 var(--f-body); color: var(--ink); }
+.ac-f input::placeholder { color: var(--pink-2); font: 800 15px/1 var(--f-body); }
+.ticks { margin: 14px auto 0; max-width: 420px; display: grid; gap: 8px; text-align: left; }
+.tick { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font: 800 14.5px/1.35 var(--f-body); color: var(--ink); }
 .tick input { appearance: none; flex: none; width: 26px; height: 26px; margin: 0; border-radius: 9px; border: 4px solid var(--pink-2); background: var(--pink-4); cursor: pointer; display: grid; place-items: center; }
 .tick input:checked { background: var(--pink); border-color: var(--pink); }
 .tick input:checked::after { content: ""; width: 8px; height: 13px; border: solid #fff; border-width: 0 4px 4px 0; transform: translateY(-2px) rotate(45deg); }
-.tick input:focus-visible { box-shadow: 0 0 0 4px rgba(255, 228, 107, .9); }
-.tick a { color: var(--pink); }
-.ac-go { margin-top: 18px; min-width: 220px; height: 56px; padding: 0 26px; border-radius: 28px; border: 0; background: var(--pink); color: #fff; font: 700 24px/1 var(--f-pixel); cursor: pointer; box-shadow: 0 6px 0 var(--pink-2); }
-.ac-go:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--pink-2); }
-.ac-sub { margin: 18px 10px 0 0; height: 56px; padding: 0 22px; border-radius: 28px; border: 4px solid var(--pink-2); background: #fff; color: var(--pink); font: 700 20px/1 var(--f-pixel); cursor: pointer; }
-button:disabled { opacity: .55; cursor: default; }
-.ac-alt { margin: 14px 0 0; font: 700 14px/1.35 var(--f-body); color: var(--lilac); }
-.ac-alt a, .ac-links a { color: var(--pink); font: 800 14px/1.3 var(--f-body); text-decoration: underline; cursor: pointer; }
-.ac-note { margin: 4px 0 8px; font: 700 15px/1.4 var(--f-body); color: var(--ink); }
-.ac-code { margin: 12px auto 0; padding: 14px 18px; width: fit-content; max-width: 100%; border-radius: 16px; background: var(--ink); color: #fff; font: 700 28px/1 var(--f-pixel); letter-spacing: .08em; user-select: all; overflow-wrap: anywhere; }
+.tick a, .ac-alt a { color: var(--pink); text-decoration: underline; cursor: pointer; }
+
+/* buttons: flat bevel pills (main page) */
+.btn { --h: 58px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: var(--h); margin: 18px 6px 0; padding: 0 calc(var(--h) * .5) 3px; border: 0; border-radius: 999px; background: #ff4f9e; box-shadow: 0 6px 0 #c21f6e; color: #fff; cursor: pointer; white-space: nowrap;
+  font-family: var(--f-big); font-size: calc(var(--h) * .34); letter-spacing: .05em; -webkit-text-stroke: 5px #c21f6e; paint-order: stroke fill; text-shadow: 0 3px 0 #c21f6e; transition: transform .2s cubic-bezier(.3, 1.7, .5, 1); }
+.btn:hover { transform: translateY(-2px) rotate(-1.5deg); background: #ff3a92; }
+.btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #c21f6e; }
+.btn.white { --h: 50px; background: #fff; color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; box-shadow: 0 0 0 4px var(--pink-2) inset, 0 6px 0 var(--pink-2); }
+.btn.white:hover { background: var(--pink-4); }
+.btn:disabled { opacity: .55; cursor: default; transform: none; }
+@media (max-width: 520px) { .btn { width: 100%; margin-inline: 0; } }
+
+.ac-alt { margin: 14px 0 0; font: 800 14px/1.35 var(--f-body); color: var(--ink-soft); }
+.ac-note { margin: 4px 0 8px; font: 800 15px/1.45 var(--f-body); color: var(--ink); }
+.ac-code { margin: 12px auto 0; padding: 14px 18px; width: fit-content; max-width: 100%; border-radius: 16px; background: var(--ink); color: #fff; font: 700 28px/1 var(--f-pix); letter-spacing: .08em; user-select: all; overflow-wrap: anywhere; }
 .ac-msg { min-height: 18px; margin: 12px 0 0; font: 800 14px/1.3 var(--f-body); color: var(--lilac); }
 .ac-msg.err { color: #e0245e; }
-.ac-me { margin: 6px 0; font: 400 34px/1 var(--f-display); color: var(--ink); overflow-wrap: anywhere; }
-.spin { width: 54px; height: 54px; margin: 18px auto 6px; border-radius: 50%; border: 7px solid var(--pink-3); border-top-color: var(--pink); animation: spin .8s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.big-ok { width: 74px; height: 74px; margin: 6px auto 8px; border-radius: 50%; background: #3fd28a; display: grid; place-items: center; box-shadow: 0 6px 0 #b6f0d2; }
+.ac-me { margin: 6px 0; font: 400 34px/1 var(--f-big); color: var(--ink); overflow-wrap: anywhere; }
+.spin { width: 54px; height: 54px; margin: 18px auto 6px; border-radius: 50%; border: 7px solid var(--pink-3); border-top-color: var(--pink); animation: sp .8s linear infinite; }
+@keyframes sp { to { transform: rotate(360deg); } }
+.big-ok { width: 74px; height: 74px; margin: 6px auto 8px; border-radius: 50%; background: #3fd28a; display: grid; place-items: center; box-shadow: 0 6px 0 #1f9c5a; }
 .big-ok::after { content: ""; width: 18px; height: 32px; border: solid #fff; border-width: 0 8px 8px 0; transform: translateY(-4px) rotate(45deg); }
-.docs { width: min(520px, 100%); display: grid; gap: 12px; }
-.doc { background: #fff; border: 4px solid var(--pink-2); border-radius: 20px; padding: 0 18px; box-shadow: 0 5px 0 var(--pink-3); }
-.doc summary { cursor: pointer; padding: 14px 0; font: 400 20px/1 var(--f-chunky); color: var(--pink); letter-spacing: .02em; list-style: none; }
+
+/* torn ticker strip (main page .torn) */
+.torn { position: relative; z-index: 6; height: clamp(74px, 9vw, 124px); margin-block: calc(-1 * clamp(37px, 4.5vw, 62px)); pointer-events: none; }
+.torn .tp { position: absolute; inset: 0 -6%; background: url(assets/ui/torn.webp) center / auto 100% repeat-x; transform: rotate(var(--r, -1.6deg)); filter: drop-shadow(0 8px 6px rgba(58, 42, 122, .22)); }
+.torn .tt { position: absolute; inset: 0 -6%; display: flex; align-items: center; overflow: hidden; transform: rotate(var(--r, -1.6deg)); }
+.torn .tk { display: flex; flex: none; gap: 34px; padding-right: 34px; align-items: center; white-space: nowrap; animation: mq 30s linear infinite; font-family: var(--f-big); font-size: clamp(1.05rem, .9rem + 1vw, 1.7rem); color: var(--white); -webkit-text-stroke: 5px #d92a7c; paint-order: stroke fill; text-shadow: 0 4px 0 #d92a7c; letter-spacing: .05em; }
+.torn .tk img { width: 1.1em; }
+@keyframes mq { to { transform: translateX(-100%); } }
+
+/* the terms and rules, in windows */
+.docs { padding-block: 70px 50px; background: var(--paper); }
+.docs .wrap { display: grid; gap: 64px; max-width: 900px; }
+.doc summary { cursor: pointer; padding: 6px 4px 10px; font: 400 1.4rem/1 var(--f-ui); color: var(--pink); letter-spacing: .03em; list-style: none; }
 .doc summary::-webkit-details-marker { display: none; }
-.doc summary::after { content: "+"; float: right; font-family: var(--f-display); }
+.doc summary::after { content: "+"; float: right; font-family: var(--f-big); }
 .doc[open] summary::after { content: "–"; }
-.doc ol { margin: 0 0 16px; padding-left: 22px; font: 700 14px/1.45 var(--f-body); display: grid; gap: 8px; }
+.doc ol { margin: 0 0 12px; padding-left: 24px; font: 800 15px/1.5 var(--f-body); display: grid; gap: 8px; }
 .doc .rl { list-style: none; padding: 0; }
-.doc .rl li { display: grid; grid-template-columns: 36px 1fr; }
-.doc .rl span { font: 400 14px/1.45 var(--f-chunky); color: var(--pink); }
-.doc h4 { margin: 12px 0 8px; font: 400 17px/1 var(--f-chunky); color: var(--ink); }
-.doc p { font: 700 14px/1.45 var(--f-body); margin: 0 0 16px; }
-.doc .upd { color: var(--lilac); font-size: 12px; margin-bottom: 10px; }
-.foot { margin-top: 10px; font: 800 12px/1.4 var(--f-body); color: var(--lilac); text-align: center; }
-.foot a { color: var(--pink); }
-@media (max-width: 520px) { .ac-card { padding: 38px 18px 22px; border-width: 6px; } h2 { font-size: 30px; } .ac-go { min-width: 0; width: 100%; } .ac-code { font-size: 22px; } }
+.doc .rl li { display: grid; grid-template-columns: 40px 1fr; }
+.doc .rl span { font: 400 15px/1.5 var(--f-ui); color: var(--pink); }
+.doc h4 { margin: 14px 0 8px; font: 400 1.15rem/1 var(--f-ui); color: var(--ink); }
+.doc p { font: 800 15px/1.5 var(--f-body); margin: 0 0 12px; }
+.doc .upd { color: var(--lilac); font-size: 13px; }
+
+/* footer (main page) */
+.foot { position: relative; z-index: 7; background: var(--ink); color: #e6defc; }
+.foot .wrap { padding-block: 40px calc(40px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px 28px; align-items: center; max-width: 1180px; }
+.foot .mv { width: 80px; }
+.foot p { margin: 0; font-family: var(--f-ui); font-size: 1.05rem; color: var(--white); }
+.foot small { display: block; margin-top: 4px; color: #b9abe6; font-weight: 800; }
+.foot a { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .fl, .torn .tk, .side .girl, .nav-logo img { animation: none; } }
 </style>
 </head>
 <body>
-<div class="top"><a href="./" aria-label="MiXVERSE home"><img src="assets/logo.webp" alt="MiXVERSE" width="1400" height="636"></a></div>
-<main>
-  <div class="ac-card" id="card" aria-live="polite"><div class="ac-ribbon">ACCOUNT</div><div id="view"></div></div>
-  <div class="docs">
-<details class="doc"><summary>MiXVERSE Terms of Service</summary><p class="upd">Plain-language version · last updated 15 November 2026</p><ol><li><b>The game</b> MiXVERSE is made by mayleeverse. It is an early build, so things break, change or get removed, and progress can be reset between builds.</li><li><b>Your account</b> Your account is a name and a password. When you sign up you get a recovery code. Keep both safe. If you lose your password and your recovery code, nobody can get the account back, including staff and the creator.</li><li><b>What gets stored</b> Your MiXVERSE name, a public key, and your account key locked with your password are kept on public relay servers so the game can find your account from any computer. Your password itself is never stored anywhere. If you add an email, only a scrambled version of it is kept, used to find your name if you forget it. This Discord server also keeps a note of which Discord account goes with which MiXVERSE name.</li><li><b>Names and content</b> Your name and anything you put in the game that others can see follow the server rules. The creator can rename or remove anything that breaks them.</li><li><b>Fair play</b> No cheating, no editing or modding the game files, no using bugs to hurt other players, and no selling or trading accounts.</li><li><b>Who owns what</b> The game and everything in it (characters, music, art, models and code) belongs to the creator. You can post clips, screenshots and fan art. You can't re-upload, sell or pass off the game or its files as your own.</li><li><b>No real money</b> Nothing in MiXVERSE is bought or sold with real money. Coins and items can only be earned in the game.</li><li><b>Bans</b> Breaking these terms or the server rules can get your account banned from the game and this server.</li><li><b>Age</b> You need to be at least 13, or older if your country says so. Same as Discord.</li><li><b>As is</b> The game is free to play as it is, with no promises that it will always work or always be online.</li><li><b>Changes</b> These terms can change. Big changes get posted in updates.</li></ol></details>
-<details class="doc"><summary>Server rules</summary><h4>General chat</h4><ol class="rl"><li><span>G1</span>Treat people well. No harassment, bullying, threats, slurs or hate aimed at anyone's race, religion, gender, sexuality, disability or country. "It was a joke" does not change that.</li><li><span>G2</span>No NSFW and no gore, anywhere. That covers messages, images, links, emoji, stickers, usernames, profile pictures, bios and statuses.</li><li><span>G3</span>No spam. No message floods, walls of emoji, copy-paste chains or random pings. Only ping staff or the creator when something is actually wrong.</li><li><span>G4</span>No advertising. No server invites, selling, or self-promo outside the channels made for sharing your own stuff, and no advertising to members in DMs.</li><li><span>G5</span>Keep personal info private. Never post someone else's real name, face, address, school, socials or anything else that points to who they are.</li><li><span>G6</span>No drama from other servers, and no political or religious arguments. If an argument starts, take it to DMs or drop it.</li><li><span>G7</span>Don't pretend to be someone else: staff, the creator, Syaski or another member. Copying someone's name and avatar counts.</li><li><span>G8</span>Scams, phishing links, fake giveaways, and buying, selling or trading accounts are an instant ban.</li><li><span>G9</span>Use the right channel. Bugs go in bug-reports, clips go in clips, bot commands go in bot-room. The channel topic says what each one is for.</li><li><span>G10</span>Put new songs, secret areas and story moments in spoiler tags for the first week after a build comes out.</li></ol><h4>Voice chat</h4><ol class="rl"><li><span>V1</span>Every general chat rule applies in voice too.</li><li><span>V2</span>No blasting audio. No screaming into the mic, soundboard spam or loud music through your mic.</li><li><span>V3</span>If your background is noisy, use push-to-talk or noise suppression.</li><li><span>V4</span>Ask everyone in the channel before you record or stream them. If one person says no, it is no.</li><li><span>V5</span>Don't hop in and out of channels over and over.</li><li><span>V6</span>Voice changers are fine, as long as they aren't used to pass as someone else or to annoy people.</li><li><span>V7</span>Screen share and streams stay SFW. Streaming MiXVERSE is welcome. Unreleased builds and sneak peeks are not streamed.</li><li><span>V8</span>Band Practice is for playing music. When people are playing, keep the talking for Lobby 1 or 2.</li><li><span>V9</span>If someone asks you to stop, stop. Staff can mute, move or disconnect anyone.</li></ol><h4>Bots and Syaski</h4><ol class="rl"><li><span>B1</span>Bot commands go in bot-room. Syaski will answer you anywhere you talk to her, but keep long chats with her in bot-room.</li><li><span>B2</span>Don't spam commands or try to break a bot on purpose. If you find a bug in a bot, tell staff instead of using it.</li><li><span>B3</span>Don't push Syaski into saying slurs, NSFW stuff or anything else these rules ban. If you made her say it, it counts as you saying it.</li><li><span>B4</span>Don't tell Syaski your passwords, address or anything else private. Her chat is for fun.</li><li><span>B5</span>The sign-in channel is the only place Syaski ever asks for your MiXVERSE password. She will never ask in DMs. Anyone who does is trying to steal your account.</li><li><span>B6</span>No self-bots, auto-typers or automated accounts. Those are against Discord's terms as well as ours.</li></ol><h4>MiXVERSE and online play</h4><ol class="rl"><li><span>M1</span>One MiXVERSE account per person. Alt accounts made to dodge a ban or farm anything get banned along with the main one.</li><li><span>M2</span>Your account is yours alone. Don't share, sell or trade it. Whatever happens on it is on you.</li><li><span>M3</span>No cheats, hacks, macros, auto-players or edited game files. Scores made that way are removed and the account is banned.</li><li><span>M4</span>Don't mod, unpack or re-upload the game or any of its files, music, models or art. MiXVERSE is an early build and only the creator works on it.</li><li><span>M5</span>No leaks. Builds, files and sneak peeks stay in this server until they are public.</li><li><span>M6</span>Names, outfits, cars, player cards and anything else other players see in WORLD follow the general chat rules.</li><li><span>M7</span>In online lobbies the host can kick anyone, and that is their call. Don't crash, grief or follow people who asked you to leave.</li><li><span>M8</span>Using a bug on purpose to mess with someone else's game or the scores counts as cheating. Report bugs in bug-reports instead.</li><li><span>M9</span>There is no real money in MiXVERSE. Coins and items are earned in the game only, so anyone selling them for money is scamming you.</li><li><span>M10</span>A score only counts with a screenshot or a clip.</li></ol><h4>Staff and reports</h4><ol class="rl"><li><span>S1</span>These rules apply to staff the same as everyone else.</li><li><span>S2</span>When a rule isn't clear, staff make the call. Arguing in public won't change it. Ask in help-desk or DM a staff member calmly.</li><li><span>S3</span>Staff will never ask for your password, your recovery code or your Discord login.</li><li><span>S4</span>Don't mini-mod. If you see someone breaking a rule, report it to staff with a screenshot instead of handling it yourself.</li><li><span>S5</span>Only ping staff for things that need them now: spam, raids, NSFW, scams, someone in danger. Everything else goes in help-desk.</li><li><span>S6</span>Staff are picked by the creator. There are no applications, so please don't ask.</li><li><span>S7</span>Think a warning, mute or ban was wrong? DM a different staff member within 7 days with what happened. Once a decision is final, it stays final.</li></ol><h4>What happens when rules get broken</h4><p><b>1.</b> A warning<br><b>2.</b> A mute, from 1 hour up to a few days<br><b>3.</b> A kick<br><b>4.</b> A ban from the server, and from the game for rule M breaks<br><br>Hate, NSFW, scams, threats, doxxing, cheating and leaks can skip straight to a ban. Anything that breaks Discord's Terms of Service or Community Guidelines also gets reported to Discord.</p></details>
+<header class="nav">
+  <div class="wrap">
+    <a class="nav-logo" href="./" aria-label="MiXVERSE home"><img src="assets/logo.webp" alt="MiXVERSE" width="92" height="42"></a>
+    <ul class="nav-links">
+      <li><a href="./#characters">CHARACTERS</a></li><li><a href="./#gameplay">GAMEPLAY</a></li><li><a href="./#world">WORLD</a></li><li><a href="./#download">DOWNLOAD</a></li>
+      <li class="keep"><a class="here" href="#card">SIGN IN</a></li>
+    </ul>
   </div>
-  <p class="foot">Your password never leaves this page: it unlocks your account right here in your browser.<br>Syaski only gets your MiXVERSE name. <a href="./">Back to mixverserhythm.com</a></p>
+</header>
+
+<main>
+<section class="stage">
+  <img class="fl" src="assets/ui/s_bow.webp" alt="" style="--x:4%;--y:10%;--w:70px;--d:6s">
+  <img class="fl" src="assets/ui/s_sparkle.webp" alt="" style="--x:46%;--y:6%;--w:46px;--d:5s;--dl:-2s">
+  <img class="fl" src="assets/ui/s_pxheart.webp" alt="" style="--x:90%;--y:12%;--w:58px;--d:7s">
+  <img class="fl" src="assets/ui/s_star_y.webp" alt="" style="--x:8%;--y:78%;--w:52px;--d:6.5s;--dl:-3s">
+  <img class="fl" src="assets/ui/s_note.webp" alt="" style="--x:92%;--y:80%;--w:56px;--d:5.5s">
+  <div class="wrap">
+    <div class="side">
+      <h1 class="stk">JOIN THE<br>SERVER!</h1>
+      <img class="girl" src="assets/char_syaski.webp" alt="Syaski" loading="eager">
+      <p class="lead">One MiXVERSE account opens the whole Discord server. It's the same name and password you use in the game.</p>
+    </div>
+    <div class="win" id="card" aria-live="polite"><span class="wt">MiXVERSE_ACCOUNT.exe</span><div id="view"></div></div>
+  </div>
+</section>
+<div class="torn" aria-hidden="true" style="--r:-1.6deg"><div class="tp"></div><div class="tt"><div class="tk">SIGN UP <img src="assets/ui/s_pxheart.webp" alt=""> LOG IN <img src="assets/ui/s_sparkle.webp" alt=""> JOIN THE SERVER <img src="assets/ui/s_pxheart.webp" alt=""> A BRIGHTER BEAT TOGETHER <img src="assets/ui/s_sparkle.webp" alt=""></div><div class="tk">SIGN UP <img src="assets/ui/s_pxheart.webp" alt=""> LOG IN <img src="assets/ui/s_sparkle.webp" alt=""> JOIN THE SERVER <img src="assets/ui/s_pxheart.webp" alt=""> A BRIGHTER BEAT TOGETHER <img src="assets/ui/s_sparkle.webp" alt=""></div></div></div>
+<section class="docs">
+  <div class="wrap">
+<div class="win"><span class="wt">TERMS_OF_SERVICE.txt</span><details class="doc"><summary>MiXVERSE Terms of Service</summary><p class="upd">Plain-language version · last updated 15 November 2026</p><ol><li><b>The game</b> MiXVERSE is made by mayleeverse. It is an early build, so things break, change or get removed, and progress can be reset between builds.</li><li><b>Your account</b> Your account is a name and a password. When you sign up you get a recovery code. Keep both safe. If you lose your password and your recovery code, nobody can get the account back, including staff and the creator.</li><li><b>What gets stored</b> Your MiXVERSE name, a public key, and your account key locked with your password are kept on public relay servers so the game can find your account from any computer. Your password itself is never stored anywhere. If you add an email, only a scrambled version of it is kept, used to find your name if you forget it. This Discord server also keeps a note of which Discord account goes with which MiXVERSE name.</li><li><b>Names and content</b> Your name and anything you put in the game that others can see follow the server rules. The creator can rename or remove anything that breaks them.</li><li><b>Fair play</b> No cheating, no editing or modding the game files, no using bugs to hurt other players, and no selling or trading accounts.</li><li><b>Who owns what</b> The game and everything in it (characters, music, art, models and code) belongs to the creator. You can post clips, screenshots and fan art. You can't re-upload, sell or pass off the game or its files as your own.</li><li><b>No real money</b> Nothing in MiXVERSE is bought or sold with real money. Coins and items can only be earned in the game.</li><li><b>Bans</b> Breaking these terms or the server rules can get your account banned from the game and this server.</li><li><b>Age</b> You need to be at least 13, or older if your country says so. Same as Discord.</li><li><b>As is</b> The game is free to play as it is, with no promises that it will always work or always be online.</li><li><b>Changes</b> These terms can change. Big changes get posted in updates.</li></ol></details></div>
+<div class="win"><span class="wt">SERVER_RULES.txt</span><details class="doc"><summary>Server rules</summary><h4>General chat</h4><ol class="rl"><li><span>G1</span>Treat people well. No harassment, bullying, threats, slurs or hate aimed at anyone's race, religion, gender, sexuality, disability or country. "It was a joke" does not change that.</li><li><span>G2</span>No NSFW and no gore, anywhere. That covers messages, images, links, emoji, stickers, usernames, profile pictures, bios and statuses.</li><li><span>G3</span>No spam. No message floods, walls of emoji, copy-paste chains or random pings. Only ping staff or the creator when something is actually wrong.</li><li><span>G4</span>No advertising. No server invites, selling, or self-promo outside the channels made for sharing your own stuff, and no advertising to members in DMs.</li><li><span>G5</span>Keep personal info private. Never post someone else's real name, face, address, school, socials or anything else that points to who they are.</li><li><span>G6</span>No drama from other servers, and no political or religious arguments. If an argument starts, take it to DMs or drop it.</li><li><span>G7</span>Don't pretend to be someone else: staff, the creator, Syaski or another member. Copying someone's name and avatar counts.</li><li><span>G8</span>Scams, phishing links, fake giveaways, and buying, selling or trading accounts are an instant ban.</li><li><span>G9</span>Use the right channel. Bugs go in bug-reports, clips go in clips, bot commands go in bot-room. The channel topic says what each one is for.</li><li><span>G10</span>Put new songs, secret areas and story moments in spoiler tags for the first week after a build comes out.</li></ol><h4>Voice chat</h4><ol class="rl"><li><span>V1</span>Every general chat rule applies in voice too.</li><li><span>V2</span>No blasting audio. No screaming into the mic, soundboard spam or loud music through your mic.</li><li><span>V3</span>If your background is noisy, use push-to-talk or noise suppression.</li><li><span>V4</span>Ask everyone in the channel before you record or stream them. If one person says no, it is no.</li><li><span>V5</span>Don't hop in and out of channels over and over.</li><li><span>V6</span>Voice changers are fine, as long as they aren't used to pass as someone else or to annoy people.</li><li><span>V7</span>Screen share and streams stay SFW. Streaming MiXVERSE is welcome. Unreleased builds and sneak peeks are not streamed.</li><li><span>V8</span>Band Practice is for playing music. When people are playing, keep the talking for Lobby 1 or 2.</li><li><span>V9</span>If someone asks you to stop, stop. Staff can mute, move or disconnect anyone.</li></ol><h4>Bots and Syaski</h4><ol class="rl"><li><span>B1</span>Bot commands go in bot-room. Syaski will answer you anywhere you talk to her, but keep long chats with her in bot-room.</li><li><span>B2</span>Don't spam commands or try to break a bot on purpose. If you find a bug in a bot, tell staff instead of using it.</li><li><span>B3</span>Don't push Syaski into saying slurs, NSFW stuff or anything else these rules ban. If you made her say it, it counts as you saying it.</li><li><span>B4</span>Don't tell Syaski your passwords, address or anything else private. Her chat is for fun.</li><li><span>B5</span>The sign-in channel is the only place Syaski ever asks for your MiXVERSE password. She will never ask in DMs. Anyone who does is trying to steal your account.</li><li><span>B6</span>No self-bots, auto-typers or automated accounts. Those are against Discord's terms as well as ours.</li></ol><h4>MiXVERSE and online play</h4><ol class="rl"><li><span>M1</span>One MiXVERSE account per person. Alt accounts made to dodge a ban or farm anything get banned along with the main one.</li><li><span>M2</span>Your account is yours alone. Don't share, sell or trade it. Whatever happens on it is on you.</li><li><span>M3</span>No cheats, hacks, macros, auto-players or edited game files. Scores made that way are removed and the account is banned.</li><li><span>M4</span>Don't mod, unpack or re-upload the game or any of its files, music, models or art. MiXVERSE is an early build and only the creator works on it.</li><li><span>M5</span>No leaks. Builds, files and sneak peeks stay in this server until they are public.</li><li><span>M6</span>Names, outfits, cars, player cards and anything else other players see in WORLD follow the general chat rules.</li><li><span>M7</span>In online lobbies the host can kick anyone, and that is their call. Don't crash, grief or follow people who asked you to leave.</li><li><span>M8</span>Using a bug on purpose to mess with someone else's game or the scores counts as cheating. Report bugs in bug-reports instead.</li><li><span>M9</span>There is no real money in MiXVERSE. Coins and items are earned in the game only, so anyone selling them for money is scamming you.</li><li><span>M10</span>A score only counts with a screenshot or a clip.</li></ol><h4>Staff and reports</h4><ol class="rl"><li><span>S1</span>These rules apply to staff the same as everyone else.</li><li><span>S2</span>When a rule isn't clear, staff make the call. Arguing in public won't change it. Ask in help-desk or DM a staff member calmly.</li><li><span>S3</span>Staff will never ask for your password, your recovery code or your Discord login.</li><li><span>S4</span>Don't mini-mod. If you see someone breaking a rule, report it to staff with a screenshot instead of handling it yourself.</li><li><span>S5</span>Only ping staff for things that need them now: spam, raids, NSFW, scams, someone in danger. Everything else goes in help-desk.</li><li><span>S6</span>Staff are picked by the creator. There are no applications, so please don't ask.</li><li><span>S7</span>Think a warning, mute or ban was wrong? DM a different staff member within 7 days with what happened. Once a decision is final, it stays final.</li></ol><h4>What happens when rules get broken</h4><p><b>1.</b> A warning<br><b>2.</b> A mute, from 1 hour up to a few days<br><b>3.</b> A kick<br><b>4.</b> A ban from the server, and from the game for rule M breaks<br><br>Hate, NSFW, scams, threats, doxxing, cheating and leaks can skip straight to a ban. Anything that breaks Discord's Terms of Service or Community Guidelines also gets reported to Discord.</p></details></div>
+  </div>
+</section>
 </main>
+<footer class="foot">
+  <div class="wrap">
+    <img class="mv" src="assets/mayleeverse.webp" alt="mayleeverse" width="360" height="360" loading="lazy">
+    <div><p>Your password never leaves this page.</p><small>It unlocks your account right here in your browser. Syaski only gets your MiXVERSE name. <a href="./">mixverserhythm.com</a> · © 2026 mayleeverse</small></div>
+  </div>
+</footer>
 <script type="module">
 import * as A from './assets/js/acct.js';
 import { mqttConnect, textOf } from './assets/js/mqtt.js';
@@ -102,32 +183,32 @@ const CODE = (location.hash.match(/c=([A-Z0-9]{12,40})/) || [])[1] || '';
 const view = document.getElementById('view');
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const DISC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>';
-const discTag = CODE ? `<div class="disc">${DISC}LINKING TO DISCORD</div>` : '';
+const discTag = CODE ? `<div class="tag">${DISC}LINKING TO DISCORD</div>` : '';
 const field = (id, label, type = 'text', ph = '', extra = '') => `<label class="ac-f"><span>${label}</span><input id="${id}" type="${type}" placeholder="${ph}" autocomplete="off" spellcheck="false" ${extra}></label>`;
 const tick = (id, html) => `<label class="tick"><input type="checkbox" id="${id}"><span>${html}</span></label>`;
 const TOS = '<a data-doc="0">MiXVERSE Terms of Service</a>', RULES = '<a data-doc="1">server rules</a>';
 let code = '', busy = false;
 
 const VIEWS = {
-  up: () => `${discTag}<h2>SIGN UP</h2>${field('ac-name', 'USERNAME', 'text', '3-12 letters, numbers, _ . -', 'maxlength="12" autocomplete="username"')}
+  up: () => `${discTag}<h2 class="stk">SIGN UP</h2>${field('ac-name', 'USERNAME', 'text', '3-12 letters, numbers, _ . -', 'maxlength="12" autocomplete="username"')}
     ${field('ac-pass', 'PASSWORD', 'password', '6 or more characters', 'autocomplete="new-password"')}${field('ac-pass2', 'PASSWORD AGAIN', 'password', '', 'autocomplete="new-password"')}
     ${field('ac-mail', 'BACKUP EMAIL (OPTIONAL)', 'email', 'finds your username if you forget it')}
     <div class="ticks">${tick('t-tos', `I agree to the ${TOS}`)}${tick('t-rules', `I'll follow the ${RULES}`)}${tick('t-age', 'I am 13 or older')}</div>
-    <button class="ac-go" data-a="up">SIGN UP</button><p class="ac-msg" id="msg"></p>
+    <button class="btn flat" data-a="up">SIGN UP</button><p class="ac-msg" id="msg"></p>
     <p class="ac-alt">Your name is yours: nobody else can take it. <a data-v="in">I have an account</a></p>`,
-  in: () => `${discTag}<h2>SIGN IN</h2>${field('ac-name', 'USERNAME', 'text', 'your name', 'maxlength="12" autocomplete="username"')}${field('ac-pass', 'PASSWORD', 'password', '', 'autocomplete="current-password"')}
+  in: () => `${discTag}<h2 class="stk">SIGN IN</h2>${field('ac-name', 'USERNAME', 'text', 'your name', 'maxlength="12" autocomplete="username"')}${field('ac-pass', 'PASSWORD', 'password', '', 'autocomplete="current-password"')}
     <div class="ticks">${tick('t-tos', `I agree to the ${TOS}`)}${tick('t-rules', `I'll follow the ${RULES}`)}</div>
-    <button class="ac-go" data-a="in">SIGN IN</button><p class="ac-msg" id="msg"></p>
+    <button class="btn flat" data-a="in">SIGN IN</button><p class="ac-msg" id="msg"></p>
     <p class="ac-alt">New here? <a data-v="up">Make an account</a></p>`,
-  code: () => `<h2>SAVE THIS CODE</h2><p class="ac-note">Your recovery code. It's the only way back in if you forget your password, so write it down somewhere safe.</p>
-    <div class="ac-code">${esc(code)}</div><button class="ac-sub" data-a="copy">COPY</button><button class="ac-go" data-a="saved">I SAVED IT</button>`,
-  linking: () => `${discTag}<h2>ALMOST IN</h2><div class="spin"></div><p class="ac-note">Syaski is opening the server for <b>${esc(A.session()?.name || '')}</b>…</p><p class="ac-msg" id="msg"></p>`,
-  done: (name) => `<div class="big-ok"></div><h2>YOU'RE IN!</h2><div class="ac-me">${esc(name)}</div><p class="ac-note">The MiXVERSE server is open. Head back to Discord and say hi in general.</p>`,
-  failed: (err) => `${discTag}<h2>THAT DIDN'T WORK</h2><p class="ac-msg err">${esc(err)}</p><button class="ac-go" data-a="retry">TRY AGAIN</button>
+  code: () => `<h2 class="stk">SAVE THIS CODE</h2><p class="ac-note">Your recovery code. It's the only way back in if you forget your password, so write it down somewhere safe.</p>
+    <div class="ac-code">${esc(code)}</div><button class="btn flat white" data-a="copy">COPY</button><button class="btn flat" data-a="saved">I SAVED IT</button>`,
+  linking: () => `${discTag}<h2 class="stk">ALMOST IN</h2><div class="spin"></div><p class="ac-note">Syaski is opening the server for <b>${esc(A.session()?.name || '')}</b>…</p><p class="ac-msg" id="msg"></p>`,
+  done: (name) => `<div class="big-ok"></div><h2 class="stk" style="--sc:#2fbf74">YOU'RE IN!</h2><div class="ac-me">${esc(name)}</div><p class="ac-note">The MiXVERSE server is open. Head back to Discord and say hi in general.</p>`,
+  failed: (err) => `${discTag}<h2 class="stk" style="--sc:#e0245e">THAT DIDN'T WORK</h2><p class="ac-msg err">${esc(err)}</p><button class="btn flat" data-a="retry">TRY AGAIN</button>
     <p class="ac-alt">Link expired? Press <b>Use the website</b> in the sign-in channel again for a new one.</p>`,
-  ready: () => `<h2>SIGNED IN</h2><div class="ac-me">${esc(A.session()?.name || '')}</div>
+  ready: () => `<h2 class="stk">SIGNED IN</h2><div class="ac-me">${esc(A.session()?.name || '')}</div>
     <p class="ac-note">${CODE ? '' : 'To open the Discord server, press <b>Use the website</b> in the sign-in channel. You\'ll get a link back here.'}</p>
-    ${CODE ? '<button class="ac-go" data-a="link">OPEN THE SERVER</button>' : ''}<button class="ac-sub" data-a="out">SIGN OUT</button>`,
+    ${CODE ? '<button class="btn flat" data-a="link">OPEN THE SERVER</button>' : ''}<button class="btn flat white" data-a="out">SIGN OUT</button>`,
 };
 function show(v, arg) { view.innerHTML = VIEWS[v](arg); view.dataset.view = v; const f = view.querySelector('input'); if (f) f.focus({ preventScroll: true }); }
 const msg = (t, err) => { const m = document.getElementById('msg'); if (m) { m.textContent = t; m.classList.toggle('err', !!err); } };
@@ -168,7 +249,7 @@ view.addEventListener('click', async (e) => {
     busy = false;
   }
 });
-view.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input:not([type=checkbox])')) view.querySelector('.ac-go')?.click(); });
+view.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input:not([type=checkbox])')) view.querySelector('.btn.flat')?.click(); });
 document.querySelectorAll('.tick a').forEach(() => {});
 A.session() ? show('ready') : show(CODE ? 'up' : 'up');
 </script>
