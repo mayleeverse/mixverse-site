@@ -38,8 +38,8 @@ export function createSite(opts) {
 
   const SZ = ENV.stageZ;
   const floaters = [], keys = [], clickables = [], confetti = [];
-  const KEYPOS = (i, n) => { if (portrait) { const row = i < 3 ? 0 : 1, a = (row ? (i - 3.5) * 17 : (i - 1) * 15) * D, r = row ? 4.4 : 5.9; return { p: V(Math.sin(a) * r, Y_TOP + 0.65 + row * 0.25, Math.cos(a) * r - 0.2), yaw: a * 0.85 }; }
-    const x = (i - (n - 1) / 2); return { p: V(x * 1.78, Y_TOP + 0.65 + Math.abs(x) * 0.06, 5.75 - x * x * 0.12), yaw: -x * 0.07 }; };
+  const KEYPOS = (i, n) => { if (portrait) { const row = i < 3 ? 0 : 1, x = row ? (i - 3.5) * 1.05 : (i - 1) * 1.0; return { p: V(0.3 + x, Y_TOP + 1.2 - row * 0.55, 7.2 + row * 0.6), yaw: 0 }; }
+    const x = (i - (n - 1) / 2); return { p: V(0.55 + x * 1.32, Y_TOP + 0.95 + Math.abs(x) * 0.04, 5.6 - x * x * 0.08), yaw: -x * 0.06 }; };
 
   // ---------------------------------------------------------------- the cast
   const CAST_AT = { syaski: [0, -0.45, 0], alki: [-1.25, -0.95, 12], r1nner: [1.25, -0.95, -12], neezoo: [-2.5, -1.55, 22], carson: [2.5, -1.55, -22] };
@@ -312,12 +312,12 @@ export function createSite(opts) {
       if (S.mode === 'intro') k.up = SP(iu * 1.2); else if (S.mode === 'title') k.up = 0; else { const tg = keysUp; k.up += (tg - k.up) * (1 - Math.exp(-dt * (tg > k.up ? 4 : 6))); }
       const hv = S.hover === 'sec:' + k.id || (S.kbd && S.sel === i && S.mode === 'menu') ? 1 : 0; k.hover += (hv - k.hover) * (1 - Math.exp(-dt * 12));
       const pu = t - k.press, slam = pu >= 0 && pu < 0.5 ? Math.sin(Math.min(pu / 0.12, 1) * Math.PI / 2) * (1 - sm((pu - 0.12) / 0.38)) : 0;
-      const sc = (portrait ? 0.46 : Math.min(0.44, 0.44 * 3.3 / Math.max(3.3, k.w * 0.44 * 3.3 / 1.6)));
+      const sc = (portrait ? 0.3 : Math.min(0.34, 0.34 * 3.0 / Math.max(3.0, k.w)));
       k.g.visible = k.up > 0.01; k.g.position.set(P.p.x, P.p.y - (1 - k.up) * 1.4 + k.hover * 0.16 - slam * 0.3 + Math.sin(t * 1.6 + i) * 0.03 + pulse * 0.03, P.p.z);
       k.g.rotation.set(-0.18 + Math.sin(t * 1.1 + i * 0.8) * 0.03, P.yaw + Math.sin(t * 0.7 + i) * 0.04, Math.sin(t * 0.9 + i * 1.3) * 0.035);
       k.g.scale.setScalar(Math.max(0.001, sc * (0.6 + 0.4 * k.up) * (1 + k.hover * 0.1)));
       k.icon.rotation.y = t * 0.8 + i; k.icon.position.y = 0.55 + Math.sin(t * 2 + i) * 0.06 + k.hover * 0.12;
-      k.ring.position.set(P.p.x, Y_TOP + 0.02, P.p.z + 0.25); k.ring.scale.setScalar(sc * (0.95 + k.hover * 0.3 + pulse * 0.1 + slam * 0.7)); k.ring.material.opacity = (0.35 + 0.5 * k.hover) * k.up; k.ring.visible = k.up > 0.02;
+      k.ring.position.set(P.p.x, Y_TOP + 0.02, P.p.z + 0.25); k.ring.scale.setScalar(sc * (0.95 + k.hover * 0.3 + pulse * 0.1 + slam * 0.7)); k.ring.material.opacity = (0.35 + 0.5 * k.hover) * k.up; k.ring.visible = false;
     });
 
     // the cast
