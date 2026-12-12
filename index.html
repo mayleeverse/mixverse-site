@@ -94,9 +94,9 @@ let site = null, pending = (location.hash || '').slice(1);
 if (!IDS.includes(pending)) pending = null;
 try {
   if (!document.createElement('canvas').getContext('webgl2')) throw new Error('no WebGL2');
-  const [{ createSite }, { layout }] = await Promise.all([import('./assets/m3/site.js'), import('./assets/m3/content.js')]);
+  const { createSite } = await import('./assets/m3/site.js');
   await Promise.all(['800 40px "Nunito"', '40px "Lilita One"', '40px "Titan One"', '40px "MV JP"'].map(f => document.fonts.load(f).catch(() => {})));
-  site = createSite({ canvas: $('#gl'), manual: /[?&]test\b/.test(location.search), mobile, reduceMotion: reduce, audio, layout,
+  site = createSite({ canvas: $('#gl'), manual: /[?&]test\b/.test(location.search), mobile, reduceMotion: reduce, audio,
     onMenu: () => { if (pending) { const p = pending; pending = null; go(p); } },
     onSection: (id) => { stopSounds(); history.replaceState(null, '', id ? '#' + id : location.pathname); } });
   site.setMuted(!AU.on);

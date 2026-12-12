@@ -12,7 +12,8 @@ import { Font } from 'three/addons/loaders/FontLoader.js';
 export const FACES = {
   display: 'fonts/TitanOne-Regular.ttf',
   jp: 'fonts/MPLUSRounded1c-Black-sub.ttf',
-  alt: 'fonts/LilitaOne-Regular.ttf',   // (the menu words' cut-out letters mix the three faces, ransom-note style)
+  alt: 'fonts/LilitaOne-Regular.ttf',
+  mv: 'fonts/MVJP-Black.ttf',   // (website: the song title 待ってください)   // (the menu words' cut-out letters mix the three faces, ransom-note style)
 };
 const LOADED = {}, GEO = {};
 let BASE = '';
