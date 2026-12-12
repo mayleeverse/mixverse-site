@@ -181,12 +181,33 @@ export function createSite(opts) {
     // the orbit ring round the logo, a metronome by the tonearm, a bunny sitting on the dais
     { const rb = piece('RING_BACK'), rf = piece('RING_FRONT'); for (const r of [rb, rf]) { r.scale.setScalar(1.25); logo.add(r); } rb.position.z = -0.2; rf.position.z = 0.15; logo.userData.ring = [rb, rf];
       const met = piece('METRONOME'); met.scale.setScalar(2.6); met.position.set(9.6, Y_TOP + 1.7, -5.6); met.rotation.y = -0.5; scene.add(met); logo.userData.met = met;
-      const bun = piece('BUNNY'); bun.scale.setScalar(0.95); bun.position.set(-2.0, DAIS_Y + 0.5, 1.45); bun.rotation.y = 0.35; scene.add(bun); logo.userData.bun = bun; }
+      const bun = plushBunny(); bun.position.set(-3.7, Y_TOP, 2.2); bun.rotation.y = 0.55; bun.userData.y0 = Y_TOP; scene.add(bun); logo.userData.bun = bun; }
     buildHud(); S.ready = true; resize(true);
     // (the pictures the pages use, loaded now so no frame ever shows empty)
     ['assets/cover_syaski.webp', 'assets/cover_alki.webp', 'assets/shot_garage.webp', 'assets/shot_garage2.webp', 'assets/trailer_poster.jpg', 'assets/trailer_poster_v.jpg'].forEach(src => texOf(src));
   });
 
+  // ---------------------------------------------------------------- a plush bunny sitting on the dais (a stage prop, toon shaded)
+  function plushBunny() {
+    const g = new THREE.Group(), fur = toonM('#fff7fb'), pinkIn = toonM('#ffb8d6'), blush = new THREE.MeshBasicMaterial({ color: '#ff9cc8', transparent: true, opacity: 0.85 }), ink = toonM('#3a1450'), shine = new THREE.MeshBasicMaterial({ color: '#ffffff' });
+    const ball = (r, m, x, y, z, sx = 1, sy = 1, sz = 1, par = g) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); par.add(o); return o; };
+    const body = new THREE.Group(); g.add(body); ball(0.34, fur, 0, 0.3, 0, 1, 0.92, 0.95, body);
+    ball(0.17, pinkIn, 0, 0.3, 0.27, 1, 1.15, 0.5, body);   // (tummy patch)
+    for (const sx of [-1, 1]) { ball(0.11, fur, sx * 0.17, 0.06, 0.2, 1.2, 0.8, 1.4, body); ball(0.05, pinkIn, sx * 0.17, 0.05, 0.33, 1, 0.8, 0.5, body);   // (feet, pink toe beans)
+      ball(0.09, fur, sx * 0.29, 0.33, 0.14, 0.9, 1.3, 0.9, body); }   // (paws)
+    ball(0.09, fur, 0, 0.18, -0.32, 1, 1, 1, body);   // (tail)
+    const head = new THREE.Group(); head.position.y = 0.72; g.add(head);
+    ball(0.3, fur, 0, 0, 0, 1.12, 0.95, 1, head); ball(0.12, fur, 0, -0.08, 0.24, 1.4, 0.8, 0.8, head);   // (head, muzzle)
+    ball(0.03, pinkIn, 0, -0.03, 0.33, 1.3, 1, 1, head);   // (nose)
+    const eyes = []; for (const sx of [-1, 1]) { const e = ball(0.055, ink, sx * 0.12, 0.04, 0.25, 0.9, 1.15, 0.6, head); ball(0.018, shine, sx * 0.12 - 0.015, 0.07, 0.29, 1, 1, 0.5, head); eyes.push(e);
+      const b = new THREE.Mesh(new THREE.CircleGeometry(0.05, 20), blush); b.position.set(sx * 0.2, -0.06, 0.255); b.rotation.y = sx * 0.55; b.scale.y = 0.6; head.add(b); }
+    const ears = []; for (const sx of [-1, 1]) { const e = new THREE.Group(); e.position.set(sx * 0.12, 0.22, -0.02); head.add(e);
+      ball(0.09, fur, 0, 0.24, 0, 0.85, 2.9, 0.55, e); ball(0.055, pinkIn, 0, 0.24, 0.035, 0.75, 2.5, 0.35, e); ears.push(e); }
+    // (a pink bow on her right ear)
+    const bow = new THREE.Group(); bow.position.set(-0.13, 0.28, 0.06); head.add(bow); const bm = toonM('#ff4fa0');
+    for (const sx of [-1, 1]) { const w = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.14, 16), bm); w.rotation.z = sx * Math.PI / 2; w.position.x = sx * 0.07; bow.add(w); } ball(0.035, bm, 0, 0, 0.01, 1, 1, 1, bow);
+    g.scale.setScalar(1.1); g.userData = { body, head, ears, eyes }; return g;
+  }
   // ---------------------------------------------------------------- confetti (the game's little stickers, bursting)
   function burst(at, n = 26) { if (reduce) return; for (let i = 0; i < n; i++) { const nm = ['HEART_S', 'STAR_S', 'SPARKLE', 'SPARKLE_Y', 'PIXHEART'][i % 5], o = piece(nm); o.scale.setScalar(0.9 + Math.random() * 0.8);
     const a = Math.random() * Math.PI * 2, up = 4 + Math.random() * 4; o.position.copy(at); o.userData = { v: V(Math.cos(a) * (1.5 + Math.random() * 2.5), up, Math.sin(a) * (1.5 + Math.random() * 2.5) * 0.6 + 1), r: V(Math.random() * 6, Math.random() * 6, Math.random() * 6), t0: clock.t };
@@ -432,7 +453,9 @@ export function createSite(opts) {
     beams.forEach(({ g, m, i }) => { g.rotation.z = Math.sin(t * 0.5 + i * 1.6) * 0.5 + (i - 1.5) * 0.18; g.rotation.x = -0.25 + Math.sin(t * 0.35 + i) * 0.15; m.material.uniforms.uK.value = (S.mode === 'title' ? 0.25 : 0.45) + kick * 0.6; });
     clouds.rotation.y = t * 0.004; clouds.position.y = Math.sin(t * 0.15) * 0.3;
     logo.visible = S.mode !== 'sec' || !!S.trans; logo.position.y = 3.6 + Math.sin(t * 1.1) * 0.08 + pulse * 0.05; logo.rotation.set(Math.sin(t * 0.7) * 0.05, Math.sin(t * 0.45) * 0.12, Math.sin(t * 0.9) * 0.03);
-    if (logo.userData.ring) { for (const r of logo.userData.ring) r.rotation.z = Math.sin(t * 0.6) * 0.08 - 0.08; logo.userData.met.rotation.z = Math.sin(A.beat * Math.PI) * 0.18; logo.userData.met.visible = S.mode !== 'sec'; logo.userData.bun.position.y = DAIS_Y + 0.5 + Math.abs(Math.sin(A.beat * Math.PI)) * 0.08; }
+    if (logo.userData.ring) { for (const r of logo.userData.ring) r.rotation.z = Math.sin(t * 0.6) * 0.08 - 0.08; logo.userData.met.rotation.z = Math.sin(A.beat * Math.PI) * 0.18; logo.userData.met.visible = S.mode !== 'sec'; { const B = logo.userData.bun, hop = Math.pow(Math.abs(Math.sin(A.beat * Math.PI)), 3); B.position.y = B.userData.y0 + hop * 0.07; B.userData.body.scale.set(1 + (1 - hop) * 0.04, 1 - (1 - hop) * 0.05, 1 + (1 - hop) * 0.04);
+      B.userData.head.rotation.z = Math.sin(t * 1.3) * 0.08; B.userData.ears.forEach((e, i) => { e.rotation.z = (i ? -1 : 1) * (0.25 + hop * 0.18) + Math.sin(t * 2.1 + i) * 0.05; e.rotation.x = -0.15 - hop * 0.2; });
+      const bl = (t % 3.7) < 0.12; B.userData.eyes.forEach(e => { e.scale.y = bl ? 0.12 : 1; }); } }
     { const fk = S.mode === 'sec' ? 0 : 1; floaters.forEach((o) => { const u = o.userData; u.k += (fk - u.k) * 0.08; o.visible = u.k > 0.02; o.scale.setScalar(Math.max(0.001, u.k) * (1 + pulse * 0.06));
       o.position.set(Math.cos(u.a + t * 0.05) * u.d, u.y + Math.sin(t * 0.8 + u.ph) * 0.25, Math.sin(u.a + t * 0.05) * u.d - 0.5); o.rotation.set(Math.sin(t * 0.6 + u.ph) * 0.3, Math.sin(t * 0.5 + u.ph) * 0.8, Math.sin(t * 0.4 + u.ph) * 0.3); }); }
     for (let i = confetti.length - 1; i >= 0; i--) { const o = confetti[i], u = o.userData, a = t - u.t0; u.v.y -= 9 * dt; o.position.addScaledVector(u.v, dt); o.rotation.x += u.r.x * dt; o.rotation.y += u.r.y * dt; if (a > 2.2) { o.removeFromParent(); confetti.splice(i, 1); } }
