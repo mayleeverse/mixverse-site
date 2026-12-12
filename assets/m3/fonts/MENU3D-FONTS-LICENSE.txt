@@ -1,0 +1,4 @@
+Menu fonts added for the 3D menus (js/menu3d):
+- MPLUSRounded1c-Black-sub.ttf: M PLUS Rounded 1c Black (Coji Morishita, M+ Fonts Project), subset to Latin, kana and the menu kanji. SIL Open Font License 1.1 (https://openfontlicense.org).
+The menu words, labels and numbers use the game's own Titan One (fonts/TitanOne-Regular.ttf); the face is set in js/menu3d/text3d.js FACES.
+- MXRoundedST.ttf: the same M PLUS Rounded 1c Black, subset to kana and the Settings screen's kanji (the settings sheet in the meadow, js/menu3d/settpanel.js). SIL Open Font License 1.1.
