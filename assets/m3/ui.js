@@ -10,7 +10,7 @@ export const PLUM = '#5a1f4f';
 const VS = `attribute vec4 shd; varying vec4 vS; varying float vY; void main(){ vS = shd; vY = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 // (flat: every piece is its own solid colour, no baked shade, gloss or rim shadow - a flat sticker, not a balloon)
 const FS = `uniform vec3 uTint; uniform float uFace, uGl, uOp; varying vec4 vS; varying float vY;
-void main(){ gl_FragColor = vec4(uTint, uOp);
+void main(){ gl_FragColor = vec4(uTint, 2.0);   // (alpha 2: the lens keeps it sharp)
   #include <colorspace_fragment>
 }`;
 const MATS = new Map(), GLINT = { value: 0 };
