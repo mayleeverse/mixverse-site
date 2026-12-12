@@ -166,7 +166,6 @@ export function createSite(opts) {
       const g = new THREE.Group(); scene.add(g); const inner = new THREE.Group(); g.add(inner);
       const tw = textWidth(sec.en, 0.62), w = Math.max(2.3, tw + 0.75);
       const plate = pill(w, 0.52, sec.color); inner.add(plate);
-      const shine = pill(w - 0.5, 0.07, lighten(sec.color, 0.55), lighten(sec.color, 0.55)); shine.position.set(0, 0.2, 0.12); inner.add(shine);
       const T = text(sec.en, 0.62, ['#ffffff'], { lod: 'hi', rims: true, shadow: PLUM, rimCols: [sec.dark ? PLUM : '#ffffff', PLUM] }); if (sec.dark) T.traverse(o => { if (o.isMesh && o.material.uniforms?.uTint.value.getHexString() === 'ffffff' && o.position.z === 0) o.material = o.material; });
       T.position.set(0, 0.05, 0.2); inner.add(T);
       const J = makeText(sec.jp, { size: 0.2, face: 'jp', color: () => ({ fi: new THREE.Color('#ffffff'), si: new THREE.Color(PLUM), fs: new THREE.Color('#fff'), ss: new THREE.Color(PLUM) }) });
@@ -437,7 +436,6 @@ export function createSite(opts) {
     { const fk = S.mode === 'sec' ? 0 : 1; floaters.forEach((o) => { const u = o.userData; u.k += (fk - u.k) * 0.08; o.visible = u.k > 0.02; o.scale.setScalar(Math.max(0.001, u.k) * (1 + pulse * 0.06));
       o.position.set(Math.cos(u.a + t * 0.05) * u.d, u.y + Math.sin(t * 0.8 + u.ph) * 0.25, Math.sin(u.a + t * 0.05) * u.d - 0.5); o.rotation.set(Math.sin(t * 0.6 + u.ph) * 0.3, Math.sin(t * 0.5 + u.ph) * 0.8, Math.sin(t * 0.4 + u.ph) * 0.3); }); }
     for (let i = confetti.length - 1; i >= 0; i--) { const o = confetti[i], u = o.userData, a = t - u.t0; u.v.y -= 9 * dt; o.position.addScaledVector(u.v, dt); o.rotation.x += u.r.x * dt; o.rotation.y += u.r.y * dt; if (a > 2.2) { o.removeFromParent(); confetti.splice(i, 1); } }
-    glint(Math.max(0, Math.sin(t * 0.9)) ** 30 * 0.4);
 
     // the keys: rise in the opening, hover lifts them, a hit slams them down, in a section they sink into the record
     const keysUp = (S.mode === 'menu' && !S.trans) || S.mode === 'intro' ? 1 : 0;

@@ -8,10 +8,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 export const PLUM = '#5a1f4f';
 const VS = `attribute vec4 shd; varying vec4 vS; varying float vY; void main(){ vS = shd; vY = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+// (flat: every piece is its own solid colour, no baked shade, gloss or rim shadow - a flat sticker, not a balloon)
 const FS = `uniform vec3 uTint; uniform float uFace, uGl, uOp; varying vec4 vS; varying float vY;
-void main(){ vec3 c = uTint * vS.x; c = mix(c, uTint * 0.42, vS.z * 0.7);
-  float g = vS.y + uFace * vS.w * smoothstep(0.36, 0.58, vY) * 0.3; g += uGl * (0.25 + 0.75 * vS.y);
-  c = mix(c, vec3(1.0), clamp(g, 0.0, 1.0)); gl_FragColor = vec4(c, uOp);
+void main(){ gl_FragColor = vec4(uTint, uOp);
   #include <colorspace_fragment>
 }`;
 const MATS = new Map(), GLINT = { value: 0 };

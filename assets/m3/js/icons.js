@@ -11,14 +11,7 @@ const TOON_VS = /* glsl */`varying vec3 vN, vV; void main(){ vN = normalize(norm
 const TOON_FS = /* glsl */`
 uniform vec3 uC; uniform float uA, uGlow;
 varying vec3 vN, vV;
-void main(){
-  vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n; vec3 v = normalize(vV), L = normalize(vec3(-0.45, 0.68, 0.58));
-  float w = dot(n, L) * 0.5 + 0.5;
-  vec3 c = uC * (0.74 + 0.32 * smoothstep(0.25, 0.7, w));
-  c = mix(c, vec3(1.0), smoothstep(0.93, 0.965, dot(reflect(-L, n), v)) * 0.6);
-  c = mix(c, c * 0.8, pow(1.0 - max(dot(n, v), 0.0), 3.0) * 0.45);
-  c += uC * uGlow;
-  gl_FragColor = vec4(c, uA);
+void main(){ gl_FragColor = vec4(uC + uC * uGlow, uA);   // (website: flat colour, no shading)
   #include <colorspace_fragment>
 }`;
 const MATS = {};
